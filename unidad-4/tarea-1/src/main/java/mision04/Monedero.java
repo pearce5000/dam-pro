@@ -53,4 +53,23 @@ public class Monedero {
         }
         monedas=getMonedas()-cantidad;
     }
+
+    @Override
+    public String toString() {
+        return getPropietario()+" | Monedas: "+getMonedas();
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Monedero monedero = (Monedero) object;
+
+        if (this.propietario.equals(monedero.getPropietario())) {
+            return false;
+        }
+
+        return true;
+    }
 }

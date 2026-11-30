@@ -10,8 +10,17 @@ public class Espada {
     String material;
     int danio;
 
+    /**
+     * Constructor por defecto
+     */
     public Espada () {}
 
+    /**
+     * Constructor de la clase
+     * @param nombre String nombre de la espada
+     * @param material String material de la espada
+     * @param danio int danio de la espada
+     */
     public Espada(String nombre, String material, int danio) {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
@@ -55,4 +64,22 @@ public class Espada {
         System.out.println(getNombre()+" - "+getMaterial()+" - "+getDanio()+" de daño");
     }
 
+    @Override
+    public String toString() {
+        return getNombre()+" | Material: "+getMaterial()+" | Daño: "+getDanio();
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Espada espada = (Espada) object;
+
+        if (this.nombre.equals(espada.getNombre())) {
+            return false;
+        }
+
+        return true;
+    }
 }

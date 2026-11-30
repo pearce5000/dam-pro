@@ -71,4 +71,23 @@ public class PerfilJugador {
     public void mostrarPerfil() {
         System.out.println(nombre+" | Nivel: "+nivel+" | XP: "+experiencia);
     }
+
+    @Override
+    public String toString() {
+        return getNombre()+" | Nivel: "+getNivel()+" | XP: "+getExperiencia();
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        PerfilJugador perfilJugador = (PerfilJugador) object;
+
+        if (this.nombre.equals(perfilJugador.getNombre())) {
+            return false;
+        }
+
+        return true;
+    }
 }

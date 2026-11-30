@@ -20,6 +20,11 @@ public class Jugador {
      */
     public Jugador () {}
 
+    /**
+     * Constructor de la clase
+     * @param nombre String nombre del jugador
+     * @param vida int vida del jugador
+     */
     public Jugador(String nombre, int vida) {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
@@ -56,4 +61,22 @@ public class Jugador {
         System.out.println("Vida: "+getVida());
     }
 
+    @Override
+    public String toString() {
+        return getNombre()+"| Vida: "+getVida();
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Jugador jugador = (Jugador) object;
+
+        if (this.nombre.equals(jugador.getNombre())) {
+            return false;
+        }
+
+        return true;
+    }
 }

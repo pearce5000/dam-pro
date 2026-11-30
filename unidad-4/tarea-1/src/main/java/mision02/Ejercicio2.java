@@ -21,5 +21,11 @@ public class Ejercicio2 {
         espada1.mostrarInformacion();
         espada2.mostrarInformacion();
         espada3.mostrarInformacion();
+
+        if (espada1.equals(espada2) || espada2.equals(espada3) || espada1.equals(espada3)) {
+            System.out.println("Las espadas son iguales");
+        } else {
+            System.out.println("Las espadas son diferentes");
+        }
     }
 }

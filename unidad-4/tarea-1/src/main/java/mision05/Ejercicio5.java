@@ -18,6 +18,7 @@ public class Ejercicio5 {
 
         PerfilJugador perfilJugador = new PerfilJugador("Shadow");
         perfilJugador.mostrarPerfil();
+        perfilJugador.subirNivel();
         perfilJugador.ganarExperiencia(100);
         perfilJugador.subirNivel();
         perfilJugador.mostrarPerfil();
