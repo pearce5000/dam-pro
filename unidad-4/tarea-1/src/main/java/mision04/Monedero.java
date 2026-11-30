@@ -2,12 +2,55 @@ package mision04;
 
 /**
  * Representa un monedero del videojuego.
- * @author Alumno
- * @version 1.0
+ * @author Daniel Morales
+ * @version 1.0.1
  */
 public class Monedero {
     // TODO: Declara los atributos según el README.
     // TODO: Implementa el constructor si corresponde.
     // TODO: Implementa los métodos de la misión.
     // TODO: Sobrescribe toString(), equals() y hashCode().
+    private String propietario;
+    private int monedas;
+
+    /**
+     * Constructor por defecto
+     */
+    public Monedero () {}
+
+
+    public Monedero(String propietario) {
+        if (propietario == null || propietario.isBlank()) {
+            throw new IllegalArgumentException("El propietario no puede estar vacio");
+        }
+        this.propietario = propietario;
+        monedas = 100;
+    }
+
+    public String getPropietario() {
+        return propietario;
+    }
+
+    public void setPropietario(String propietario) {
+        this.propietario = propietario;
+    }
+
+    public int getMonedas() {
+        return monedas;
+    }
+
+
+    public void ganarMonedas(int cantidad) {
+        if (cantidad < 1) {
+            throw new IllegalArgumentException("La cantidad debe ser positiva");
+        }
+        monedas=getMonedas()+cantidad;
+    }
+
+    public void gastarMonedas(int cantidad) {
+        if (cantidad < 0 || cantidad > getMonedas()) {
+            throw new IllegalArgumentException("Cantidad invalida");
+        }
+        monedas=getMonedas()-cantidad;
+    }
 }

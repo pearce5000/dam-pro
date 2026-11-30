@@ -2,12 +2,32 @@ package mision06;
 
 /**
  * Representa una poción del videojuego.
- * @author Alumno
- * @version 1.0
+ * @author Daniel Morales
+ * @version 1.0.1
  */
 public class Pocion {
     // TODO: Declara los atributos según el README.
     // TODO: Implementa el constructor si corresponde.
     // TODO: Implementa los métodos de la misión.
     // TODO: Sobrescribe toString(), equals() y hashCode().
+    private final String nombre = "Alpha";
+    private int dosis;
+
+
+    public Pocion () {}
+
+    public Pocion(String nombre, int dosis) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        }
+        this.dosis = dosis;
+    }
+
+    public int beber() {
+        if (dosis == 0) {
+            return 0;
+        }
+        dosis--;
+        return 25;
+    }
 }

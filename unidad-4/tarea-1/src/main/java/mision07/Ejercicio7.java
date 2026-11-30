@@ -15,5 +15,9 @@ public class Ejercicio7 {
         // TODO: Crea los objetos con nombres descriptivos.
         // TODO: Ejecuta las pruebas indicadas en el README.
         // Elimina el mensaje inicial cuando hayas completado las pruebas.
+
+        Armadura armadura = new Armadura("Alpha", 80);
+        System.out.println(armadura.recibirGolpe());
+        System.out.println(armadura.recibirGolpe());
     }
 }

@@ -2,8 +2,8 @@ package mision05;
 
 /**
  * Programa de prueba de la misión 5.
- * @author Alumno
- * @version 1.0
+ * @author Daniel Morales
+ * @version 1.0.1
  */
 public class Ejercicio5 {
     /**
@@ -15,5 +15,11 @@ public class Ejercicio5 {
         // TODO: Crea los objetos con nombres descriptivos.
         // TODO: Ejecuta las pruebas indicadas en el README.
         // Elimina el mensaje inicial cuando hayas completado las pruebas.
+
+        PerfilJugador perfilJugador = new PerfilJugador("Shadow");
+        perfilJugador.mostrarPerfil();
+        perfilJugador.ganarExperiencia(100);
+        perfilJugador.subirNivel();
+        perfilJugador.mostrarPerfil();
     }
 }

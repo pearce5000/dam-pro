@@ -1,13 +1,59 @@
 package mision03;
 
+import mision01.Personaje;
+
 /**
  * Representa un jugador del videojuego.
- * @author Alumno
- * @version 1.0
+ * @author Daniel Morales
+ * @version 1.0.1
  */
 public class Jugador {
     // TODO: Declara los atributos según el README.
     // TODO: Implementa el constructor si corresponde.
     // TODO: Implementa los métodos de la misión.
     // TODO: Sobrescribe toString(), equals() y hashCode().
+    String nombre;
+    int vida;
+
+    /**
+     * Constructor por defecto
+     */
+    public Jugador () {}
+
+    public Jugador(String nombre, int vida) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        }
+        this.nombre = nombre;
+        this.vida = vida;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public int getVida() {
+        return vida;
+    }
+
+    public void setVida(int vida) {
+        this.vida = vida;
+    }
+
+    public void recibirDanio(int cantidad) {
+        setVida(getVida() - cantidad);
+    }
+
+    public void curar(int cantidad) {
+        setVida(getVida() + cantidad);
+    }
+
+    public void mostrarVida() {
+        System.out.println("Vida: "+getVida());
+    }
+
 }
