@@ -21,5 +21,8 @@ public class Ejercicio4 {
         System.out.println("Tras ganar: "+ monedero.getMonedas());
         monedero.gastarMonedas(80);
         System.out.println("Tras comprar: "+monedero.getMonedas());
+        monedero.gastarMonedas(200);
+        monedero.ganarMonedas(-50);
+        System.out.println("Final: "+monedero.getMonedas());
     }
 }

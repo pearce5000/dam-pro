@@ -52,7 +52,8 @@ public class PerfilJugador {
 
     public void ganarExperiencia(int cantidad) {
         if (cantidad < 1) {
-            throw new IllegalArgumentException("XP no valida");
+            System.out.println("XP inválida");
+            return;
         }
         setExperiencia(getExperiencia()+cantidad);
     }

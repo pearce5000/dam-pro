@@ -66,7 +66,7 @@ public class Espada {
 
     @Override
     public String toString() {
-        return getNombre()+" | Material: "+getMaterial()+" | Daño: "+getDanio();
+        return getNombre()+" - "+getMaterial()+" - "+getDanio()+" de daño";
     }
 
     @Override

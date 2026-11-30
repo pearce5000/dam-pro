@@ -42,14 +42,16 @@ public class Monedero {
 
     public void ganarMonedas(int cantidad) {
         if (cantidad < 1) {
-            throw new IllegalArgumentException("La cantidad debe ser positiva");
+            System.out.println("La cantidad debe ser positiva");
+            return;
         }
         monedas=getMonedas()+cantidad;
     }
 
     public void gastarMonedas(int cantidad) {
         if (cantidad < 0 || cantidad > getMonedas()) {
-            throw new IllegalArgumentException("Cantidad invalida");
+            System.out.println("Compra rechazada");
+            return;
         }
         monedas=getMonedas()-cantidad;
     }

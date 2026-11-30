@@ -13,9 +13,16 @@ public class Pocion {
     private final String nombre = "Alpha";
     private int dosis;
 
-
+    /**
+     * Constructor por defecto
+     */
     public Pocion () {}
 
+    /**
+     * Constructor de la clase
+     * @param nombre String nombre de la pocion
+     * @param dosis int cantidad de dosis disponible de la pocion
+     */
     public Pocion(String nombre, int dosis) {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
