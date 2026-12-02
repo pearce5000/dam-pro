@@ -21,6 +21,9 @@ public final class Portal {
         if (llegada == null || inicioIncursion == null) {
             throw new IllegalArgumentException();
         }
+        if (llegada.isAfter(inicioIncursion)) {
+            throw new IllegalArgumentException();
+        }
         if (inicioIncursion.isAfter(llegada.plusHours(12))) {
             return false;
         }
