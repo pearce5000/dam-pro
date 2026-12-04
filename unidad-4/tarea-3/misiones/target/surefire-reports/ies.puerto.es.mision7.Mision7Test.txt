@@ -1,0 +1,44 @@
+-------------------------------------------------------------------------------
+Test set: ies.puerto.es.mision7.Mision7Test
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 0.038 s <<< FAILURE! -- in ies.puerto.es.mision7.Mision7Test
+ies.puerto.es.mision7.Mision7Test.permiteGastarElSaldoExacto -- Time elapsed: 0.006 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Delegar en el constructor completo con los valores iniciales
+	at ies.puerto.es.mision7.Monedero.<init>(Monedero.java:15)
+	at ies.puerto.es.mision7.Mision7Test.permiteGastarElSaldoExacto(Mision7Test.java:42)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision7.Mision7Test.rechazaUnSaldoInicialNegativo -- Time elapsed: 0.015 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ies.puerto.es.mision7.Mision7Test.rechazaUnSaldoInicialNegativo(Mision7Test.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+Caused by: java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision7.Monedero.<init>(Monedero.java:20)
+	at ies.puerto.es.mision7.Mision7Test.lambda$rechazaUnSaldoInicialNegativo$0(Mision7Test.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+ies.puerto.es.mision7.Mision7Test.respetaElContratoDeIgualdadDeMonedero -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision7.Monedero.<init>(Monedero.java:20)
+	at ies.puerto.es.mision7.Mision7Test.respetaElContratoDeIgualdadDeMonedero(Mision7Test.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision7.Mision7Test.construyeMonederoDeTresFormas -- Time elapsed: 0.011 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Generar un id y delegar en el constructor con id
+	at ies.puerto.es.mision7.Monedero.<init>(Monedero.java:10)
+	at ies.puerto.es.mision7.Mision7Test.construyeMonederoDeTresFormas(Mision7Test.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

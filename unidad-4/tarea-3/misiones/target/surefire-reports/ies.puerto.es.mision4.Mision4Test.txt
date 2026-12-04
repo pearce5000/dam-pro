@@ -1,0 +1,44 @@
+-------------------------------------------------------------------------------
+Test set: ies.puerto.es.mision4.Mision4Test
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 0.032 s <<< FAILURE! -- in ies.puerto.es.mision4.Mision4Test
+ies.puerto.es.mision4.Mision4Test.rechazaUnaEnergiaInicialSuperiorALaCapacidad -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ies.puerto.es.mision4.Mision4Test.rechazaUnaEnergiaInicialSuperiorALaCapacidad(Mision4Test.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+Caused by: java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision4.RobotExplorador.<init>(RobotExplorador.java:25)
+	at ies.puerto.es.mision4.Mision4Test.lambda$rechazaUnaEnergiaInicialSuperiorALaCapacidad$0(Mision4Test.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+ies.puerto.es.mision4.Mision4Test.consumeYRecargaDentroDeLaCapacidad -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Delegar en el constructor completo con los valores iniciales
+	at ies.puerto.es.mision4.RobotExplorador.<init>(RobotExplorador.java:16)
+	at ies.puerto.es.mision4.Mision4Test.consumeYRecargaDentroDeLaCapacidad(Mision4Test.java:42)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision4.Mision4Test.construyeRobotExploradorDeTresFormas -- Time elapsed: 0.010 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Generar un id y delegar en el constructor con id
+	at ies.puerto.es.mision4.RobotExplorador.<init>(RobotExplorador.java:11)
+	at ies.puerto.es.mision4.Mision4Test.construyeRobotExploradorDeTresFormas(Mision4Test.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision4.Mision4Test.respetaElContratoDeIgualdadDeRobotExplorador -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision4.RobotExplorador.<init>(RobotExplorador.java:25)
+	at ies.puerto.es.mision4.Mision4Test.respetaElContratoDeIgualdadDeRobotExplorador(Mision4Test.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

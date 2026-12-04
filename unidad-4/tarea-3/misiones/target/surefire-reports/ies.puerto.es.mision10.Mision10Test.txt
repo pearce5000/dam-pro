@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: ies.puerto.es.mision10.Mision10Test
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.028 s <<< FAILURE! -- in ies.puerto.es.mision10.Mision10Test
+ies.puerto.es.mision10.Mision10Test.respetaElContratoDeIgualdadDeDron -- Time elapsed: 0.013 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos. Incrementar el contador una vez
+	at ies.puerto.es.mision10.Dron.<init>(Dron.java:26)
+	at ies.puerto.es.mision10.Mision10Test.respetaElContratoDeIgualdadDeDron(Mision10Test.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision10.Mision10Test.construyeDronDeTresFormas -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Generar un id y delegar en el constructor con id
+	at ies.puerto.es.mision10.Dron.<init>(Dron.java:12)
+	at ies.puerto.es.mision10.Mision10Test.construyeDronDeTresFormas(Mision10Test.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision10.Mision10Test.cuentaCadaConstruccionValidaUnaSolaVez -- Time elapsed: 0.011 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Generar un id y delegar en el constructor con id
+	at ies.puerto.es.mision10.Dron.<init>(Dron.java:12)
+	at ies.puerto.es.mision10.Mision10Test.cuentaCadaConstruccionValidaUnaSolaVez(Mision10Test.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

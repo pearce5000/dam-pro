@@ -1,0 +1,44 @@
+-------------------------------------------------------------------------------
+Test set: ies.puerto.es.mision3.Mision3Test
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 0.012 s <<< FAILURE! -- in ies.puerto.es.mision3.Mision3Test
+ies.puerto.es.mision3.Mision3Test.respetaElContratoDeIgualdadDePuertaSecreta -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision3.PuertaSecreta.<init>(PuertaSecreta.java:25)
+	at ies.puerto.es.mision3.Mision3Test.respetaElContratoDeIgualdadDePuertaSecreta(Mision3Test.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision3.Mision3Test.construyePuertaSecretaDeTresFormas -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Generar un id y delegar en el constructor con id
+	at ies.puerto.es.mision3.PuertaSecreta.<init>(PuertaSecreta.java:11)
+	at ies.puerto.es.mision3.Mision3Test.construyePuertaSecretaDeTresFormas(Mision3Test.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision3.Mision3Test.abreSoloConElCodigoCorrecto -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision3.PuertaSecreta.<init>(PuertaSecreta.java:25)
+	at ies.puerto.es.mision3.Mision3Test.abreSoloConElCodigoCorrecto(Mision3Test.java:42)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puerto.es.mision3.Mision3Test.rechazaUnCodigoInicialInvalido -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ies.puerto.es.mision3.Mision3Test.rechazaUnCodigoInicialInvalido(Mision3Test.java:56)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+Caused by: java.lang.UnsupportedOperationException: Pendiente: Validar y asignar todos los campos
+	at ies.puerto.es.mision3.PuertaSecreta.<init>(PuertaSecreta.java:25)
+	at ies.puerto.es.mision3.Mision3Test.lambda$rechazaUnCodigoInicialInvalido$0(Mision3Test.java:56)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
