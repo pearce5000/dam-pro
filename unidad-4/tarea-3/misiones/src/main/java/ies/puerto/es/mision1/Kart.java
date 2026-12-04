@@ -63,8 +63,7 @@ public final class Kart {
     }
 
     public void acelerar(int incremento) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        this.velocidad = getVelocidad() + incremento;
     }
 
     public int getVelocidad() {
@@ -92,6 +91,6 @@ public final class Kart {
     @Override
     public String toString() {
         // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Nombre: "+nombre+" | Velocidad: "+getVelocidad()+" | Velocidad máxima: "+velocidadMaxima;
     }
 }
