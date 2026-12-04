@@ -1,0 +1,124 @@
+{
+  "tarea": 3,
+  "misiones": [
+    {
+      "mision": 1,
+      "titulo": "Garaje",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision1.Mision1Test",
+      "tests": [
+        "construyeKartDeTresFormas",
+        "respetaElContratoDeIgualdadDeKart",
+        "limitaLaVelocidadYConservaLaIdentidad",
+        "rechazaUnaVelocidadInicialImposible"
+      ]
+    },
+    {
+      "mision": 2,
+      "titulo": "Plataformas",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision2.Mision2Test",
+      "tests": [
+        "construyeAvatarDeTresFormas",
+        "respetaElContratoDeIgualdadDeAvatar",
+        "mueveAlAvatarHastaUnaCasillaOcupada",
+        "rechazaUnNombreVacio"
+      ]
+    },
+    {
+      "mision": 3,
+      "titulo": "Cámara secreta",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision3.Mision3Test",
+      "tests": [
+        "construyePuertaSecretaDeTresFormas",
+        "respetaElContratoDeIgualdadDePuertaSecreta",
+        "abreSoloConElCodigoCorrecto",
+        "rechazaUnCodigoInicialInvalido"
+      ]
+    },
+    {
+      "mision": 4,
+      "titulo": "Batería",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision4.Mision4Test",
+      "tests": [
+        "construyeRobotExploradorDeTresFormas",
+        "respetaElContratoDeIgualdadDeRobotExplorador",
+        "consumeYRecargaDentroDeLaCapacidad",
+        "rechazaUnaEnergiaInicialSuperiorALaCapacidad"
+      ]
+    },
+    {
+      "mision": 5,
+      "titulo": "Contrarreloj",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision5.Mision5Test",
+      "tests": [
+        "construyeCronometroCarreraDeTresFormas",
+        "respetaElContratoDeIgualdadDeCronometroCarrera",
+        "registraLasVueltasYElMejorTiempo",
+        "rechazaVueltasYTiempoIncoherentes"
+      ]
+    },
+    {
+      "mision": 6,
+      "titulo": "Barra de vida",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision6.Mision6Test",
+      "tests": [
+        "construyePersonajeDeTresFormas",
+        "respetaElContratoDeIgualdadDePersonaje",
+        "limitaLaVidaYRechazaCurarASero",
+        "rechazaVidaInicialNegativa"
+      ]
+    },
+    {
+      "mision": 7,
+      "titulo": "Mercader",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision7.Mision7Test",
+      "tests": [
+        "construyeMonederoDeTresFormas",
+        "respetaElContratoDeIgualdadDeMonedero",
+        "permiteGastarElSaldoExacto",
+        "rechazaUnSaldoInicialNegativo"
+      ]
+    },
+    {
+      "mision": 8,
+      "titulo": "Sala",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision8.Mision8Test",
+      "tests": [
+        "construyeSalaMultijugadorDeTresFormas",
+        "respetaElContratoDeIgualdadDeSalaMultijugador",
+        "validaElFormatoYAdmiteUnaEntrada",
+        "rechazaUnCodigoInicialInvalido"
+      ]
+    },
+    {
+      "mision": 9,
+      "titulo": "Arcade",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision9.Mision9Test",
+      "tests": [
+        "construyeMarcadorArcadeDeTresFormas",
+        "respetaElContratoDeIgualdadDeMarcadorArcade",
+        "calculaElPremioYLoSumaAUnSoloMarcador",
+        "rechazaLosPuntosInicialesNegativos"
+      ]
+    },
+    {
+      "mision": 10,
+      "titulo": "Drones",
+      "modulo": "misiones",
+      "claseTest": "ies.puerto.es.mision10.Mision10Test",
+      "tests": [
+        "construyeDronDeTresFormas",
+        "respetaElContratoDeIgualdadDeDron",
+        "cuentaCadaConstruccionValidaUnaSolaVez"
+      ]
+    }
+  ]
+}
