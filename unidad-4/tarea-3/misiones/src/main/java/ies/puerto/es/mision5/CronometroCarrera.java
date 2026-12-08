@@ -7,23 +7,38 @@ public final class CronometroCarrera {
     private int mejorTiempo;
 
     public CronometroCarrera() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        this.vueltas = 0;
+        this.mejorTiempo = 0;
     }
 
     public CronometroCarrera(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, 0, 0);
     }
 
     public CronometroCarrera(String id, int vueltas, int mejorTiempo) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (vueltas < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.vueltas = vueltas;
+        if (mejorTiempo < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.mejorTiempo = mejorTiempo;
     }
 
     public void registrarVuelta(int segundos) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (segundos < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (mejorTiempo > segundos) {
+            mejorTiempo = segundos;
+        }
+        vueltas++;
     }
 
     public int getVueltas() {
@@ -36,8 +51,14 @@ public final class CronometroCarrera {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        CronometroCarrera otroCronometro = (CronometroCarrera) otro;
+        if (id.equals(otroCronometro.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -48,7 +69,6 @@ public final class CronometroCarrera {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Vueltas: "+vueltas+" | Mejor tiempo: "+mejorTiempo;
     }
 }
