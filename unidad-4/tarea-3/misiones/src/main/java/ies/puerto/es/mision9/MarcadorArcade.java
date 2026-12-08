@@ -6,28 +6,40 @@ public final class MarcadorArcade {
     private int puntos;
 
     public MarcadorArcade() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        this.puntos = 0;
     }
 
     public MarcadorArcade(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, 0);
     }
 
     public MarcadorArcade(String id, int puntos) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (puntos < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.puntos = puntos;
     }
 
     public static int calcularPremio(int gemas, int segundosRestantes) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (gemas < 0 || segundosRestantes < 0) {
+            throw new IllegalArgumentException();
+        }
+        int premio = 0;
+        premio += gemas*10;
+        premio += segundosRestantes*2;
+        return premio;
     }
 
     public void sumarPuntos(int cantidad) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        puntos += cantidad;
     }
 
     public int getPuntos() {
@@ -36,8 +48,14 @@ public final class MarcadorArcade {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        MarcadorArcade otroMarcador = (MarcadorArcade) otro;
+        if (id.equals(otroMarcador.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -48,7 +66,6 @@ public final class MarcadorArcade {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Puntos: "+puntos;
     }
 }
