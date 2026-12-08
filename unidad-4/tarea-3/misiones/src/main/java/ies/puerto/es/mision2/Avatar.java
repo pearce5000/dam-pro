@@ -8,34 +8,51 @@ public final class Avatar {
     private int y;
 
     public Avatar() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = "AVATAR-"+hashCode();
+        nombre = "Avatar";
+        this.x = 0;
+        this.y= 0;
     }
 
     public Avatar(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this (id, "Avatar", 0, 0);
     }
 
     public Avatar(String id, String nombre, int x, int y) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id.trim().toUpperCase();
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre.trim().toUpperCase();
+        this.x = x;
+        this.y = y;
     }
 
     public void mover(int desplazamientoX, int desplazamientoY) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        x += desplazamientoX;
+        y += desplazamientoY;
     }
 
     public boolean comparteCasillaCon(Avatar otro) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (x == otro.x && y == otro.y) {
+            return true;
+        }
+        return false;
     }
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        Avatar otroAvatar = (Avatar) otro;
+        if (id.equals(otroAvatar.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -46,7 +63,6 @@ public final class Avatar {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Nombre: "+nombre+" | X: "+x+" | Y: "+y;
     }
 }
