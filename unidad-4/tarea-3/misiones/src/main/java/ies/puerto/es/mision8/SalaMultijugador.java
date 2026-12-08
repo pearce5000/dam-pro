@@ -7,13 +7,13 @@ public final class SalaMultijugador {
     private boolean ocupada;
 
     public SalaMultijugador() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        codigo = "ABC123";
+        this.ocupada = false;
     }
 
     public SalaMultijugador(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, "ABC123", false);
     }
 
     public SalaMultijugador(String id, String codigo) {
@@ -21,18 +21,29 @@ public final class SalaMultijugador {
     }
 
     public SalaMultijugador(String id, String codigo, boolean ocupada) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.codigo = codigo;
+        this.ocupada = ocupada;
     }
 
     public static boolean esCodigoValido(String codigo) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (codigo == null || codigo.length() != 6) {
+            return false;
+        }
+        return true;
     }
 
     public boolean entrar(String intento) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (intento.equals(codigo)) {
+            return true;
+        }
+        return false;
     }
 
     public boolean estaOcupada() {
@@ -41,8 +52,14 @@ public final class SalaMultijugador {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        SalaMultijugador otraSala = (SalaMultijugador) otro;
+        if (id.equals(otraSala.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -53,7 +70,6 @@ public final class SalaMultijugador {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Codigo: "+codigo+" | Ocupada: "+ocupada;
     }
 }
