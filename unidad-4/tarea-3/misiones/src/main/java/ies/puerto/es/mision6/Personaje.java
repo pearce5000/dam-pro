@@ -8,13 +8,14 @@ public final class Personaje {
     private final int vidaMaxima;
 
     public Personaje() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        nombre = "Personaje";
+        this.vida = 100;
+        vidaMaxima = 100;
     }
 
     public Personaje(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, "Personaje", 100, 100);
     }
 
     public Personaje(String id, String nombre, int vidaMaxima) {
@@ -22,18 +23,31 @@ public final class Personaje {
     }
 
     public Personaje(String id, String nombre, int vida, int vidaMaxima) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
+        if (vida > vidaMaxima || vida < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.vida = vida;
+        this.vidaMaxima = vidaMaxima;
     }
 
     public void recibirDanio(int puntos) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        vida = getVida() - puntos;
     }
 
     public boolean curar(int puntos) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (getVida() == 0) {
+            return false;
+        }
+        vida = getVida() + puntos;
+        return true;
     }
 
     public int getVida() {
@@ -47,8 +61,14 @@ public final class Personaje {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        Personaje otroPersonaje = (Personaje) otro;
+        if (id.equals(otroPersonaje.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -59,7 +79,6 @@ public final class Personaje {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Nombre: "+nombre+" | Vida: "+vida+" | Vida máxima: "+vidaMaxima;
     }
 }
