@@ -7,13 +7,13 @@ public final class RobotExplorador {
     private final int energiaMaxima;
 
     public RobotExplorador() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        this.energia = 0;
+        energiaMaxima = 10;
     }
 
     public RobotExplorador(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, 0, 10);
     }
 
     public RobotExplorador(String id, int energiaMaxima) {
@@ -21,18 +21,29 @@ public final class RobotExplorador {
     }
 
     public RobotExplorador(String id, int energia, int energiaMaxima) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (energia > energiaMaxima || energia < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.energia = energia;
+        this.energiaMaxima = energiaMaxima;
     }
 
     public boolean consumirEnergia(int cantidad) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (cantidad > getEnergia()) {
+            return false;
+        }
+        return true;
     }
 
     public void recargar(int cantidad) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        energia = getEnergia()+cantidad;
+        if (energia > energiaMaxima) {
+            energia = energiaMaxima;
+        }
     }
 
     public int getEnergia() {
@@ -41,8 +52,14 @@ public final class RobotExplorador {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        RobotExplorador otroRobotExplorador = (RobotExplorador) otro;
+        if (id.equals(otroRobotExplorador.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -53,7 +70,6 @@ public final class RobotExplorador {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Energía: "+energia+" | Energía máxima: "+energiaMaxima;
     }
 }
