@@ -6,28 +6,41 @@ public final class Monedero {
     private int saldo;
 
     public Monedero() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        this.saldo = 0;
     }
 
     public Monedero(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, 0);
     }
 
     public Monedero(String id, int saldo) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (saldo < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.saldo = saldo;
     }
 
     public void anadirMonedas(int cantidad) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (cantidad < 1) {
+            throw new IllegalArgumentException();
+        }
+        saldo += cantidad;
     }
 
     public boolean gastar(int cantidad) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad > getSaldo()) {
+            return false;
+        }
+        saldo -= cantidad;
+        return true;
     }
 
     public int getSaldo() {
@@ -36,8 +49,14 @@ public final class Monedero {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        Monedero otroMonedero = (Monedero) otro;
+        if (id.equals(otroMonedero.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -48,7 +67,6 @@ public final class Monedero {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Saldo: "+saldo;
     }
 }
