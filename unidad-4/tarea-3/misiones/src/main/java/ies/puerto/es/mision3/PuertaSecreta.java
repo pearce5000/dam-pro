@@ -7,13 +7,13 @@ public final class PuertaSecreta {
     private boolean abierta;
 
     public PuertaSecreta() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        codigo = "0000";
+        this.abierta = false;
     }
 
     public PuertaSecreta(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, "0000", false);
     }
 
     public PuertaSecreta(String id, String codigo) {
@@ -21,18 +21,26 @@ public final class PuertaSecreta {
     }
 
     public PuertaSecreta(String id, String codigo, boolean abierta) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.codigo = codigo;
+        this.abierta = abierta;
     }
 
     public boolean intentarAbrir(String intento) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (intento.equals(codigo)) {
+            return true;
+        }
+        return false;
     }
 
     public void cerrar() {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        abierta = false;
     }
 
     public boolean estaAbierta() {
@@ -41,8 +49,14 @@ public final class PuertaSecreta {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        PuertaSecreta otraPuertaSecreta = (PuertaSecreta) otro;
+        if (id.equals(otraPuertaSecreta.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -53,7 +67,6 @@ public final class PuertaSecreta {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Codigo: "+codigo+" | Abierta: "+abierta;
     }
 }
