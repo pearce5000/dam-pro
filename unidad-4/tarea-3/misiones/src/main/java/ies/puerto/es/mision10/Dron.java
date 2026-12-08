@@ -8,13 +8,13 @@ public final class Dron {
     private static int totalCreados;
 
     public Dron() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        id = ""+hashCode();
+        alias = "Dron";
+        this.sector = 0;
     }
 
     public Dron(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, "Dron", 0);
     }
 
     public Dron(String id, String alias) {
@@ -22,13 +22,26 @@ public final class Dron {
     }
 
     public Dron(String id, String alias, int sector) {
-        // TODO: Validar y asignar todos los campos. Incrementar el contador una vez
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos. Incrementar el contador una vez");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.id = id;
+        if (alias == null || alias.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.alias = alias;
+        if (sector < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.sector = sector;
+        totalCreados++;
     }
 
     public void moverA(int sectorDestino) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (sectorDestino < 0) {
+            throw new IllegalArgumentException();
+        }
+        sector = sectorDestino;
     }
 
     public int getSector() {
@@ -41,8 +54,14 @@ public final class Dron {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        Dron otroDron = (Dron) otro;
+        if (id.equals(otroDron.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -53,7 +72,6 @@ public final class Dron {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id+" | Alias: "+alias+" | Sector: "+sector+" | Total creados: "+totalCreados;
     }
 }
