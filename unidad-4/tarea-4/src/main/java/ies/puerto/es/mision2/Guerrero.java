@@ -3,6 +3,12 @@ package ies.puerto.es.mision2;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Clase guerrero
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Guerrero {
     private final String identificador;

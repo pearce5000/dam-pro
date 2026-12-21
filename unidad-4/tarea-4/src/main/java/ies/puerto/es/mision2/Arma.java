@@ -3,20 +3,31 @@ package ies.puerto.es.mision2;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Clase arma de un guerrero
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Arma {
     private final String identificador;
     private final int danio;
     private int durabilidad;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Arma() {
         this.identificador = UUID.randomUUID().toString();
         this.danio = 20;
         this.durabilidad = 3;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del arma
+     */
     public Arma(String identificador) {
         if (identificador == null || identificador.isBlank()) {
             throw new IllegalArgumentException();
@@ -26,7 +37,12 @@ public class Arma {
         this.durabilidad = 3;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del arma
+     * @param danio int danio del arma
+     * @param durabilidad int durabilidad del arma
+     */
     public Arma(String identificador, int danio, int durabilidad) {
         this.identificador = identificador;
         if (danio <= 0) {
@@ -39,22 +55,34 @@ public class Arma {
         this.durabilidad = durabilidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
         return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de danio
+     * @return int
+     */
     public int getDanio() {
         return danio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de durabilidad
+     * @return int
+     */
     public int getDurabilidad() {
         return durabilidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion de ataque con el arma
+     * @return int danio del ataque
+     */
     public int atacar() {
         if (durabilidad <= 0) {
             return 0;
