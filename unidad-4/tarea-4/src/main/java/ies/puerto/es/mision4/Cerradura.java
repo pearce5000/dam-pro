@@ -1,63 +1,117 @@
 package ies.puerto.es.mision4;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase cerradura de un cofre
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Cerradura {
     private final String identificador;
     private final String codigo;
     private boolean abierta;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Cerradura() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.codigo = "0000";
+        this.abierta = false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico de la cerradura
+     */
     public Cerradura(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.codigo = "0000";
+        this.abierta = false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico de la cerradura
+     * @param codigo String codigo que abre la cerradura
+     * @param abierta boolean true/false si está abierta o no
+     */
     public Cerradura(String identificador, String codigo, boolean abierta) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (codigo == null || codigo.isBlank() || codigo.length() != 4) {
+            throw new IllegalArgumentException();
+        }
+        this.codigo = codigo;
+        this.abierta = abierta;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de codigo
+     * @return String
+     */
     public String getCodigo() {
-        throw new UnsupportedOperationException("TODO");
+        return codigo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de abierta
+     * @return boolean true/false
+     */
     public boolean getAbierta() {
-        throw new UnsupportedOperationException("TODO");
+        return abierta;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion intento de abrir la cerradura del cofre
+     * @param intento String intento de intreoducir el codigo correcto
+     * @return
+     */
     public boolean intentarAbrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        if (intento.equals(codigo)) {
+            abierta = true;
+            return true;
+        }
+        return false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion cerrar la cerradura del cofre
+     */
     public void cerrar() {
-        throw new UnsupportedOperationException("TODO");
+        abierta = false;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Cerradura cerradura = (Cerradura) object;
+        return Objects.equals(identificador, cerradura.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Cerradura{" +
+                "identificador='" + identificador + '\'' +
+                ", codigo='" + codigo + '\'' +
+                ", abierta=" + abierta +
+                '}';
     }
 }
