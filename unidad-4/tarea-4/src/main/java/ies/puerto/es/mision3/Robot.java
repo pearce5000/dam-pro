@@ -1,74 +1,147 @@
 package ies.puerto.es.mision3;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase robot
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Robot {
     private final String identificador;
     private String nombre;
     private int sector;
     private final Bateria bateria;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Robot() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.nombre = "Robot";
+        this.sector = 0;
+        this.bateria = new Bateria();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del robot
+     */
     public Robot(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.nombre = "Robot";
+        this.sector = 0;
+        this.bateria = new Bateria();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del robot
+     * @param nombre String nombre del robot
+     * @param sector int sector en el que se encuentra el robot
+     * @param bateria int bateria del robot
+     */
     public Robot(String identificador, String nombre, int sector, Bateria bateria) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        setNombre(nombre);
+        if (sector < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.sector = sector;
+        if (bateria == null) {
+            throw new NullPointerException();
+        }
+        this.bateria = bateria;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de nombre
+     * @return String
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de sector
+     * @return int
+     */
     public int getSector() {
-        throw new UnsupportedOperationException("TODO");
+        return sector;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de bateria
+     * @return Bateria
+     */
     public Bateria getBateria() {
-        throw new UnsupportedOperationException("TODO");
+        return bateria;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Setter de nombre
+     * @param nombre String nombre del robot
+     * @exception IllegalArgumentException excepcion si el nombre es null o blank
+     */
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion mover el robot de un sector al siguiente
+     * @return boolean true/false
+     */
     public boolean mover() {
-        throw new UnsupportedOperationException("TODO");
+        if (sector == Integer.MAX_VALUE || bateria.getEnergia() == 0) {
+            return false;
+        }
+        sector++;
+        bateria.consumir(1);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion recargar la bateria del robot
+     * @param cantidad int cantidad de energia recargada
+     */
     public void recargar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        bateria.recargar(cantidad);
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Robot robot = (Robot) object;
+        return Objects.equals(identificador, robot.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Robot{" +
+                "identificador='" + identificador + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", sector=" + sector +
+                ", bateria=" + bateria +
+                '}';
     }
 }

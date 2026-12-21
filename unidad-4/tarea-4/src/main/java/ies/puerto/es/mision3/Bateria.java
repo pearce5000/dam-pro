@@ -1,63 +1,128 @@
 package ies.puerto.es.mision3;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase bateria de un robot
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Bateria {
     private final String identificador;
     private final int capacidad;
     private int energia;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Bateria() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.capacidad = 10;
+        this.energia = 10;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico de la bateria
+     */
     public Bateria(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.capacidad = 10;
+        this.energia = 10;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico de la bateria
+     * @param capacidad int capacidad maxima de la bateria
+     * @param energia int energia actual de la bateria
+     */
     public Bateria(String identificador, int capacidad, int energia) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (capacidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.capacidad = capacidad;
+        if (energia < 0 || energia > capacidad) {
+            throw new IllegalArgumentException();
+        }
+        this.energia = energia;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de capacidad
+     * @return int
+     */
     public int getCapacidad() {
-        throw new UnsupportedOperationException("TODO");
+        return capacidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de energia
+     * @return int
+     */
     public int getEnergia() {
-        throw new UnsupportedOperationException("TODO");
+        return energia;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que consume la energia de la bateria
+     * @param cantidad int cantidad de energia consumida
+     * @return boolean true/false
+     */
     public boolean consumir(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0 || cantidad > getEnergia()) {
+            return false;
+        }
+        energia -= cantidad;
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que recarga la energia de la bateria
+     * @param cantidad int cantidad de energia recargada
+     */
     public void recargar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad + energia > capacidad) {
+            energia = capacidad;
+            return;
+        }
+        energia += cantidad;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Bateria bateria = (Bateria) object;
+        return Objects.equals(identificador, bateria.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Bateria{" +
+                "identificador='" + identificador + '\'' +
+                ", capacidad=" + capacidad +
+                ", energia=" + energia +
+                '}';
     }
 }
