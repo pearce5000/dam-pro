@@ -33,7 +33,7 @@ public class Arma {
             throw new IllegalArgumentException();
         }
         this.danio = danio;
-        if (durabilidad <= 0) {
+        if (durabilidad < 0) {
             throw new IllegalArgumentException();
         }
         this.durabilidad = durabilidad;
