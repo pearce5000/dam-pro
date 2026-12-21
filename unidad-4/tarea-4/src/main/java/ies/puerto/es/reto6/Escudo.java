@@ -1,50 +1,98 @@
 package ies.puerto.es.reto6;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase escudo de una nave
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Escudo {
+    private final String identificador;
+    private int resistencia;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Escudo() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.resistencia = 50;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificacion
+     * @param identificador String valor unico del escudo
+     */
     public Escudo(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.resistencia = 50;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del escudo
+     * @param resistencia int resistencia del escudo
+     */
     public Escudo(String identificador, int resistencia) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (resistencia < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.resistencia = resistencia;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de resistencia
+     * @return int
+     */
     public int getResistencia() {
-        throw new UnsupportedOperationException("TODO");
+        return resistencia;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion de absorber danio con el escudo
+     * @param impacto int danio recibido al escudo
+     * @return int resistencia restante del escudo
+     */
     public int absorber(int impacto) {
-        throw new UnsupportedOperationException("TODO");
+        if (impacto < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (resistencia - impacto < 0) {
+            return 0;
+        }
+        return resistencia - impacto;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Escudo escudo = (Escudo) object;
+        return Objects.equals(identificador, escudo.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Escudo{" +
+                "identificador='" + identificador + '\'' +
+                ", resistencia=" + resistencia +
+                '}';
     }
 }

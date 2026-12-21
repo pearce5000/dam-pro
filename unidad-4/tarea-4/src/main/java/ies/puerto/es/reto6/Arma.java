@@ -1,55 +1,107 @@
 package ies.puerto.es.reto6;
 
-// TODO: Documenta esta clase con JavaDoc.
-public class Arma {
+import java.util.Objects;
+import java.util.UUID;
 
-    // TODO: Implementar y documentar.
+/**
+ * Clase arma de una nave
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
+public class Arma {
+    private final String identificador;
+    private int danio;
+    private int municion;
+
+    /**
+     * Constructor por defecto
+     */
     public Arma() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.danio = 20;
+        this.municion = 5;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del arma
+     */
     public Arma(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.danio = 20;
+        this.municion = 5;
     }
 
     // TODO: Implementar y documentar.
     public Arma(String identificador, int danio, int municion) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (danio < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.danio = danio;
+        if (municion < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.municion = municion;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de danio
+     * @return int
+     */
     public int getDanio() {
-        throw new UnsupportedOperationException("TODO");
+        return danio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de municion
+     * @return int
+     */
     public int getMunicion() {
-        throw new UnsupportedOperationException("TODO");
+        return municion;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que dispara el arma
+     * @return int
+     */
     public int disparar() {
-        throw new UnsupportedOperationException("TODO");
+        if (municion == 0) {
+            return 0;
+        }
+        municion--;
+        return danio;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Arma arma = (Arma) object;
+        return Objects.equals(identificador, arma.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Arma{" +
+                "identificador='" + identificador + '\'' +
+                ", danio=" + danio +
+                ", municion=" + municion +
+                '}';
     }
 }
