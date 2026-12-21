@@ -70,10 +70,13 @@ public class Escudo {
         if (impacto < 0) {
             throw new IllegalArgumentException();
         }
-        if (resistencia - impacto < 0) {
+        if (resistencia > impacto) {
+            resistencia -= impacto;
             return 0;
         }
-        return resistencia - impacto;
+        int danio = impacto - resistencia;
+        resistencia = 0;
+        return danio;
     }
 
     @Override
