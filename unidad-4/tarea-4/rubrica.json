@@ -1,0 +1,238 @@
+[
+  {
+    "paquete": "mision1",
+    "clase": "ies.puerto.es.mision1.Mision1Test",
+    "titulo": "Garaje de competición",
+    "peso": 0.5,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Motor",
+      "Kart",
+      "Mision1"
+    ]
+  },
+  {
+    "paquete": "mision2",
+    "clase": "ies.puerto.es.mision2.Mision2Test",
+    "titulo": "Guerrero equipado",
+    "peso": 0.5,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Arma",
+      "Guerrero",
+      "Mision2"
+    ]
+  },
+  {
+    "paquete": "mision3",
+    "clase": "ies.puerto.es.mision3.Mision3Test",
+    "titulo": "Robot explorador",
+    "peso": 0.75,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Bateria",
+      "Robot",
+      "Mision3"
+    ]
+  },
+  {
+    "paquete": "mision4",
+    "clase": "ies.puerto.es.mision4.Mision4Test",
+    "titulo": "Cofre del tesoro",
+    "peso": 0.75,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Cerradura",
+      "Cofre",
+      "Mision4"
+    ]
+  },
+  {
+    "paquete": "reto5",
+    "clase": "ies.puerto.es.reto5.Reto5Test",
+    "titulo": "Tienda del mercader",
+    "peso": 1,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Producto",
+      "Monedero",
+      "Jugador",
+      "Reto5"
+    ]
+  },
+  {
+    "paquete": "reto6",
+    "clase": "ies.puerto.es.reto6.Reto6Test",
+    "titulo": "Nave de combate",
+    "peso": 1,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Arma",
+      "Escudo",
+      "Nave",
+      "Reto6"
+    ]
+  },
+  {
+    "paquete": "reto7",
+    "clase": "ies.puerto.es.reto7.Reto7Test",
+    "titulo": "Inventario del aventurero",
+    "peso": 1.25,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Objeto",
+      "Inventario",
+      "Aventurero",
+      "Reto7"
+    ]
+  },
+  {
+    "paquete": "desafio8",
+    "clase": "ies.puerto.es.desafio8.Desafio8Test",
+    "titulo": "Equipo de competición",
+    "peso": 1.25,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Jugador",
+      "Equipo",
+      "Desafio8"
+    ]
+  },
+  {
+    "paquete": "desafio9",
+    "clase": "ies.puerto.es.desafio9.Desafio9Test",
+    "titulo": "Torneo arcade",
+    "peso": 1.25,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Marcador",
+      "Partida",
+      "Torneo",
+      "Desafio9"
+    ]
+  },
+  {
+    "paquete": "desafio10",
+    "clase": "ies.puerto.es.desafio10.Desafio10Test",
+    "titulo": "Estación espacial",
+    "peso": 1.75,
+    "tests": [
+      "estructuraTest",
+      "constructorDefectoTest",
+      "constructorCompletoTest",
+      "validacionTest",
+      "igualdadTest",
+      "mecanicaInicialTest",
+      "estadoTest",
+      "limitesTest",
+      "colaboracionTest",
+      "integracionTest"
+    ],
+    "modelos": [
+      "Motor",
+      "Deposito",
+      "Nave",
+      "EstacionEspacial",
+      "Desafio10"
+    ]
+  }
+]

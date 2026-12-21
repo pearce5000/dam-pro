@@ -1,0 +1,6 @@
+target/
+correccion/
+__pycache__/
+.idea/
+.vscode/
+*.class
