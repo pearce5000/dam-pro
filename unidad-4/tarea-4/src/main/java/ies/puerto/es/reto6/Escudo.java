@@ -74,9 +74,9 @@ public class Escudo {
             resistencia -= impacto;
             return 0;
         }
-        int danio = impacto - resistencia;
+        impacto -= resistencia;
         resistencia = 0;
-        return danio;
+        return impacto;
     }
 
     @Override
