@@ -8,21 +8,24 @@ import java.util.UUID;
  * @author Daniel Morales
  * @version 1.0.0
  */
-
-// TODO: Documenta esta clase con JavaDoc.
 public class Kart {
     private final String identificador;
     private String nombre;
     private final Motor motor;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Kart() {
         this.identificador = UUID.randomUUID().toString();
         this.motor = new Motor();
         this.nombre = "Kart básico";
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del kart
+     */
     public Kart(String identificador) {
         if (identificador == null || identificador.isBlank()) {
             throw new IllegalArgumentException("El identificador no puede estar vacio");
@@ -32,7 +35,12 @@ public class Kart {
         this.nombre = "Kart básico";
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del kart
+     * @param nombre String nombre del kart
+     * @param motor Motor del kart
+     */
     public Kart(String identificador, String nombre, Motor motor) {
         this.identificador = identificador;
         this.nombre = nombre;
@@ -42,22 +50,34 @@ public class Kart {
         this.motor = motor;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
         return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de nombre
+     * @return String
+     */
     public String getNombre() {
         return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de motor
+     * @return Motor
+     */
     public Motor getMotor() {
         return motor;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Setter de nombre
+     * @param nombre String nombre del kart
+     */
     public void setNombre(String nombre) {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
@@ -65,12 +85,18 @@ public class Kart {
         this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que incrementa la velocidad del motor
+     * @param cantidad int valor en el que se incrementa la velocidad
+     */
     public void acelerar(int cantidad) {
         motor.acelerar(cantidad);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que reduce la velocidad del motor
+     * @param cantidad int valor en el que se reduce la velocidad
+     */
     public void frenar(int cantidad) {
         motor.frenar(cantidad);
     }

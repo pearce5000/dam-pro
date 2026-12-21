@@ -1,9 +1,15 @@
 package ies.puerto.es.reto5;
 
-// TODO: JavaDoc de la clase.
+/**
+ * Clase main del Reto5
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Reto5 {
     // TODO: JavaDoc y demostración con caso correcto y caso límite.
     public static void main(String[] args) {
-        // TODO: Crear objetos, ejecutar operaciones y mostrar resultados.
+        Jugador jugador = new Jugador();
+        System.out.println(jugador.comprar(new Producto()));
+        System.out.println(jugador.getMonedero().getSaldo());
     }
 }

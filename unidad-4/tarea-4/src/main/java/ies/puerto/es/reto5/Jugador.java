@@ -1,60 +1,124 @@
 package ies.puerto.es.reto5;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase jugador
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Jugador {
+    private final String identificador;
+    private String nombre;
+    private Monedero monedero;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Jugador() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.nombre = "Jugador";
+        this.monedero = new Monedero();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del jugador
+     */
     public Jugador(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.nombre = "Jugador";
+        this.monedero = new Monedero();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del jugador
+     * @param nombre String nombre del jugador
+     * @param monedero Monedero del jugador
+     */
     public Jugador(String identificador, String nombre, Monedero monedero) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        setNombre(nombre);
+        if (monedero == null) {
+            throw new NullPointerException();
+        }
+        this.monedero = monedero;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de nombre
+     * @return String
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de monedero
+     * @return Monedero
+     */
     public Monedero getMonedero() {
-        throw new UnsupportedOperationException("TODO");
+        return monedero;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Setter de nombre
+     * @param nombre String nombre del jugador
+     */
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     *
+     * @param producto
+     * @return
+     */
     public boolean comprar(Producto producto) {
-        throw new UnsupportedOperationException("TODO");
+        if (producto == null) {
+            throw new NullPointerException();
+        }
+        if (monedero.getSaldo() < producto.getPrecio()) {
+            return false;
+        }
+        monedero.gastar(producto.getPrecio());
+        return true;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Jugador jugador = (Jugador) object;
+        return Objects.equals(identificador, jugador.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Jugador{" +
+                "identificador='" + identificador + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", monedero=" + monedero +
+                '}';
     }
 }

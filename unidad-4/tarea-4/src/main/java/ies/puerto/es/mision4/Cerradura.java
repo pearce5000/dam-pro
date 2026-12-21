@@ -46,6 +46,11 @@ public class Cerradura {
         if (codigo == null || codigo.isBlank() || codigo.length() != 4) {
             throw new IllegalArgumentException();
         }
+        try {
+            Integer.valueOf(codigo);
+        } catch (Exception e) {
+            throw new IllegalArgumentException();
+        }
         this.codigo = codigo;
         this.abierta = abierta;
     }
