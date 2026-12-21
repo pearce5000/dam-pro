@@ -1,63 +1,141 @@
 package ies.puerto.es.mision1;
 
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase motor de un kart
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Motor {
     private final String identificador;
     private final int velocidadMaxima;
     private int velocidad;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Motor() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.velocidadMaxima = 80;
+        this.velocidad = 0;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor de la clase con un identificador
+     * @param identificador String valor unico del motor
+     */
     public Motor(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException("El identificador no puede estar vacio");
+        }
+        this.identificador = identificador;
+        this.velocidadMaxima = 80;
+        this.velocidad = 0;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor de la clase con todos los parametros
+     * @param identificador String valor unico del motor
+     * @param velocidadMaxima int velocidad maxima del motor
+     * @param velocidad int velocidad actual del motor
+     */
     public Motor(String identificador, int velocidadMaxima, int velocidad) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (velocidadMaxima < 0) {
+            throw new IllegalArgumentException("La velocidad maxima debe ser positiva");
+        }
+        this.velocidadMaxima = velocidadMaxima;
+        if (velocidad < 0 || velocidad > getVelocidadMaxima()) {
+            throw new IllegalArgumentException("La velocidad no es valida");
+        }
+        this.velocidad = velocidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter del identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return this.identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de la velocidad maxima
+     * @return int
+     */
     public int getVelocidadMaxima() {
-        throw new UnsupportedOperationException("TODO");
+        return this.velocidadMaxima;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de la velocidad
+     * @return int
+     */
     public int getVelocidad() {
-        throw new UnsupportedOperationException("TODO");
+        return this.velocidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que incrementa la velocidad del motor
+     * @param cantidad int valor en el que se incrementa la velocidad
+     */
     public void acelerar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad + velocidad > velocidadMaxima) {
+            velocidad = velocidadMaxima;
+            return;
+        }
+        velocidad = velocidad + cantidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que reduce la velocidad del motor
+     * @param cantidad int valor en el que se reduce la velocidad
+     */
     public void frenar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (velocidad - cantidad < 0) {
+            velocidad = 0;
+            return;
+        }
+        velocidad = velocidad - cantidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que realiza la comparacion de dos elementos
+     * @param otro objeto a comparar
+     * @return boolean true/false
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Motor otroMotor = (Motor) otro;
+        if (!this.identificador.equals(otroMotor.getIdentificador())) {
+            return false;
+        }
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Motor{" +
+                "identificador='" + identificador + '\'' +
+                ", velocidadMaxima=" + velocidadMaxima +
+                ", velocidad=" + velocidad +
+                '}';
     }
 }

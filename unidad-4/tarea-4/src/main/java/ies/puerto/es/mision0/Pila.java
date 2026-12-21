@@ -36,7 +36,7 @@ public class Pila {
      * @throws IllegalArgumentException si los valores no son válidos
      */
     public Pila(String identificador, int capacidad, int energia) {
-        texto(identificador); if(capacidad<=0 || energia<0 || energia>capacidad)throw new IllegalArgumentException(); this.identificador = identificador; this.capacidad = capacidad; this.energia = energia; 
+        texto(identificador); if(capacidad<=0 || energia<0 || energia>capacidad)throw new IllegalArgumentException(); this.identificador = identificador; this.capacidad = capacidad; this.energia = energia;
     }
 
     /**
@@ -82,8 +82,12 @@ public class Pila {
         positivo(cantidad); energia+=Math.min(cantidad, capacidad-energia);
     }
 
-    private static void texto(String texto) { if (texto == null || texto.isBlank()) throw new IllegalArgumentException(); }
-    private static void positivo(int cantidad) { if (cantidad <= 0) throw new IllegalArgumentException(); }
+    private static void texto(String texto) {
+        if (texto == null || texto.isBlank()) throw new IllegalArgumentException();
+    }
+    private static void positivo(int cantidad) {
+        if (cantidad <= 0) throw new IllegalArgumentException();
+    }
 
     /**
      * Compara identificadores del mismo tipo.
