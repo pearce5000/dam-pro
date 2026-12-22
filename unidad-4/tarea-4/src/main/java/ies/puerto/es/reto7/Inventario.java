@@ -1,29 +1,59 @@
 package ies.puerto.es.reto7;
 
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Inventario {
+    private final String identificador;
+    private Objeto[] elementos;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Inventario() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.elementos = new Objeto[3];
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del inventario
+     */
     public Inventario(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.elementos = new Objeto[3];
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del inventario
+     * @param elementos Array de Objeto que están en el inventario
+     */
     public Inventario(String identificador, Objeto[] elementos) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (elementos.length != 3) {
+            throw new IllegalArgumentException();
+        }
+        this.elementos = elementos;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
         throw new UnsupportedOperationException("TODO");
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de elementos
+     * @return Objeto[]
+     */
     public Objeto[] getElementos() {
         throw new UnsupportedOperationException("TODO");
     }
@@ -48,18 +78,23 @@ public class Inventario {
         throw new UnsupportedOperationException("TODO");
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Inventario that = (Inventario) object;
+        return Objects.equals(identificador, that.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Inventario{" +
+                "identificador='" + identificador + '\'' +
+                ", elementos=" + Arrays.toString(elementos) +
+                '}';
     }
 }

@@ -114,9 +114,9 @@ public class Nave {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Nave nave = (Nave) o;
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Nave nave = (Nave) object;
         return Objects.equals(identificador, nave.identificador);
     }
 
