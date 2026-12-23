@@ -47,7 +47,7 @@ public class Inventario {
      * @return String
      */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     /**
@@ -55,27 +55,78 @@ public class Inventario {
      * @return Objeto[]
      */
     public Objeto[] getElementos() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que añade un objeto nuevo al inventario
+     * @param objeto Objeto que se va a añadir
+     * @exception IllegalArgumentException si el objeto que se va a añadir es null
+     * @return boolean true/false si se ha añadido o no
+     */
     public boolean agregar(Objeto objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (objeto == null) {
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < elementos.length; i++) {
+            if (elementos[i] == null) {
+                elementos[i] = objeto;
+                break;
+            }
+            if (contar() == elementos.length || objeto.getIdentificador().equals(elementos[i].getIdentificador())) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que busca un objeto especifico
+     * @param identificador String identificador del objeto a buscar
+     * @return Objeto encontrado
+     */
     public Objeto buscar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        for (Objeto elemento : elementos) {
+            if (identificador.equals(elemento.getIdentificador())) {
+                return elemento;
+            }
+        }
+        return null;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que elimina el objeto seleccionado
+     * @param identificador String identificador del objeto que se desea eliminar
+     * @return boolean true/false si se ha borrado correctamente
+     */
     public boolean eliminar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < elementos.length; i++) {
+            if (identificador.equals(elementos[i].getIdentificador())) {
+                elementos[i] = null;
+                return true;
+            }
+        }
+        return false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que cuenta los objetos del inventario
+     * @return int numero de objetos existentes
+     */
     public int contar() {
-        throw new UnsupportedOperationException("TODO");
+        int contador = 0;
+        for(Objeto elemento : elementos) {
+            if (elemento != null) {
+                contador++;
+            }
+        }
+        return contador;
     }
 
     @Override

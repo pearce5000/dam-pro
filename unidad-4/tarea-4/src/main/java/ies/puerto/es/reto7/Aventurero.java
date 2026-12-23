@@ -1,50 +1,88 @@
 package ies.puerto.es.reto7;
 
-// TODO: Documenta esta clase con JavaDoc.
-public class Aventurero {
+import java.util.Objects;
+import java.util.UUID;
 
-    // TODO: Implementar y documentar.
+/**
+ * Clase aventurero
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
+public class Aventurero {
+    private final String identificador;
+    private Inventario inventario;
+
+    /**
+     * Constructor por defecto
+     */
     public Aventurero() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.inventario = new Inventario();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del aventurero
+     */
     public Aventurero(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.inventario = new Inventario();
     }
 
     // TODO: Implementar y documentar.
     public Aventurero(String identificador, Inventario inventario) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (inventario == null) {
+            throw new NullPointerException();
+        }
+        this.inventario = inventario;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de inventario
+     * @return Inventario
+     */
     public Inventario getInventario() {
-        throw new UnsupportedOperationException("TODO");
+        return inventario;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que recoge y añade un objeto al inventario
+     * @param objeto Objeto a recoger
+     * @return boolean true/false si se ha añadido o no
+     */
     public boolean recoger(Objeto objeto) {
-        throw new UnsupportedOperationException("TODO");
+        return inventario.agregar(objeto);
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Aventurero that = (Aventurero) object;
+        return Objects.equals(identificador, that.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Aventurero{" +
+                "identificador='" + identificador + '\'' +
+                ", inventario=" + inventario +
+                '}';
     }
 }
