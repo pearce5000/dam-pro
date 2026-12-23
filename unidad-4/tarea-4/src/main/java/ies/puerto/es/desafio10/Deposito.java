@@ -1,60 +1,129 @@
 package ies.puerto.es.desafio10;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase deposito de una nave
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Deposito {
+    private final String identificador;
+    private int capacidad;
+    private int combustible;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Consstructor por defecto
+     */
     public Deposito() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.capacidad = 10;
+        this.combustible = 10;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del deposito
+     */
     public Deposito(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.capacidad = 10;
+        this.combustible = 10;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del deposito
+     * @param capacidad int capacidad maxima del deposito
+     * @param combustible int combustible actual del deposito
+     */
     public Deposito(String identificador, int capacidad, int combustible) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (capacidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.capacidad = capacidad;
+        if (combustible < 0 || combustible > capacidad) {
+            throw new IllegalArgumentException();
+        }
+        this.combustible = combustible;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de capacidad
+     * @return int
+     */
     public int getCapacidad() {
-        throw new UnsupportedOperationException("TODO");
+        return capacidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de combustible
+     * @return int
+     */
     public int getCombustible() {
-        throw new UnsupportedOperationException("TODO");
+        return combustible;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que consume el combustible del deposito
+     * @param cantidad int cantidad que se va a consumir
+     */
     public boolean consumir(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad > combustible) {
+            return false;
+        }
+        combustible -= cantidad;
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que recarga el combustible del deposito
+     * @param cantidad int cantidad que se va a recargar
+     */
     public void recargar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad + combustible > capacidad) {
+            combustible = capacidad;
+        }
+        combustible += cantidad;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Deposito deposito = (Deposito) object;
+        return Objects.equals(identificador, deposito.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Deposito{" +
+                "identificador='" + identificador + '\'' +
+                ", capacidad=" + capacidad +
+                ", combustible=" + combustible +
+                '}';
     }
 }

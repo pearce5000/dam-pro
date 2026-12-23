@@ -1,65 +1,126 @@
 package ies.puerto.es.desafio10;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase nave
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Nave {
+    private final String identificador;
+    private Motor motor;
+    private Deposito deposito;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Nave() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.motor = new Motor();
+        this.deposito = new Deposito();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico de la nave
+     */
     public Nave(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.motor = new Motor();
+        this.deposito = new Deposito();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico de la nave
+     * @param motor Motor de la nave
+     * @param deposito Deposito de la nave
+     */
     public Nave(String identificador, Motor motor, Deposito deposito) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (motor == null) {
+            throw new NullPointerException();
+        }
+        this.motor = motor;
+        if (deposito == null) {
+            throw new NullPointerException();
+        }
+        this.deposito = deposito;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public Motor getMotor() {
-        throw new UnsupportedOperationException("TODO");
+        return motor;
     }
 
     // TODO: Implementar y documentar.
     public Deposito getDeposito() {
-        throw new UnsupportedOperationException("TODO");
+        return deposito;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion para despegar la nave
+     * @return boolean true/false si se ha despegado
+     */
     public boolean despegar() {
-        throw new UnsupportedOperationException("TODO");
+        if (!motor.getEncendido() || deposito.getCombustible() < 3) {
+            return false;
+        }
+        deposito.consumir(3);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion para aterrizar la nave
+     */
     public void aterrizar() {
-        throw new UnsupportedOperationException("TODO");
+        motor.apagar();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion para repostar el combustible del deposito
+     * @param cantidad int cantidad que se va a repostar
+     * @return boolean trrue/false si se ha repostado
+     */
     public boolean repostar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (motor.getEncendido()) {
+            return false;
+        }
+        deposito.recargar(cantidad);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Nave nave = (Nave) object;
+        return Objects.equals(identificador, nave.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Nave{" +
+                "identificador='" + identificador + '\'' +
+                ", motor=" + motor +
+                ", deposito=" + deposito +
+                '}';
     }
 }

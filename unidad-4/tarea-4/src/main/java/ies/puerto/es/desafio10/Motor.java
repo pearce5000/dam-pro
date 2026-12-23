@@ -1,55 +1,88 @@
 package ies.puerto.es.desafio10;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase motor de una nave
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Motor {
+    private final String identificador;
+    private boolean encendido;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Motor() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.encendido = false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico del motor
+     */
     public Motor(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.encendido = false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del motor
+     * @param encendido boolean true/false si el motor esta encendido
+     */
     public Motor(String identificador, boolean encendido) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.encendido = encendido;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public boolean getEncendido() {
-        throw new UnsupportedOperationException("TODO");
+        return encendido;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que enciende el motor
+     */
     public void encender() {
-        throw new UnsupportedOperationException("TODO");
+        encendido = true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que apaga el motor
+     */
     public void apagar() {
-        throw new UnsupportedOperationException("TODO");
+        encendido = false;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Motor motor = (Motor) object;
+        return Objects.equals(identificador, motor.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Motor{" +
+                "identificador='" + identificador + '\'' +
+                ", encendido=" + encendido +
+                '}';
     }
 }
