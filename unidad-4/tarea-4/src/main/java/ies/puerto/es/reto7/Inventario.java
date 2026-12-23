@@ -4,7 +4,11 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.UUID;
 
-// TODO: Documenta esta clase con JavaDoc.
+/**
+ * Clase inventario de un aventurero
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Inventario {
     private final String identificador;
     private Objeto[] elementos;

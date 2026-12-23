@@ -32,7 +32,11 @@ public class Aventurero {
         this.inventario = new Inventario();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico del aventurero
+     * @param inventario Inventario del aventurero
+     */
     public Aventurero(String identificador, Inventario inventario) {
         this.identificador = identificador;
         if (inventario == null) {
