@@ -1,50 +1,91 @@
 package ies.puerto.es.desafio9;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase partida de un torneo
+ * @author Daniel Morales
+ * @version 1.0.0
+ */
 public class Partida {
+    private final String identificador;
+    private Marcador marcador;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto
+     */
     public Partida() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.marcador = new Marcador();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con identificador
+     * @param identificador String valor unico de la partida
+     */
     public Partida(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.marcador = new Marcador();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todos los parametros
+     * @param identificador String valor unico de la partida
+     * @param marcador Marcador de la partida
+     */
     public Partida(String identificador, Marcador marcador) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        if (marcador == null) {
+            throw new NullPointerException();
+        }
+        this.marcador = marcador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de identificador
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Getter de marcador
+     * @return Marcador
+     */
     public Marcador getMarcador() {
-        throw new UnsupportedOperationException("TODO");
+        return marcador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que suma la puntuacion de la partida al marcador
+     * @param cantidad int cantidad de puntos de la partida
+     */
     public void sumar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        marcador.sumar(cantidad);
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Partida partida = (Partida) object;
+        return Objects.equals(identificador, partida.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Partida{" +
+                "identificador='" + identificador + '\'' +
+                ", marcador=" + marcador +
+                '}';
     }
 }
